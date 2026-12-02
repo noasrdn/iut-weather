@@ -39,8 +39,8 @@ Pour cela, il sera nécessaire de créer un compte.
 
 ## Fonctionnalités
 L’application doit intégrer les fonctionnalités suivantes
-- Authentification
-- Récupération de la météo courante pour une ville
+X - Authentification
+X - Récupération de la météo courante pour une ville
 - Récupération des prévisions météo pour une ville
 - Récupération des coordonnées d’une ville
 - Écran d’affichage de la météo courante / prévision d’une ville
