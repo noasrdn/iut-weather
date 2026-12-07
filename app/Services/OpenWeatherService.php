@@ -3,17 +3,13 @@
 namespace App\Services;
 
 use Illuminate\Http\Client\PendingRequest;
-use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\Http;
 
 class OpenWeatherService
 {
     private const BASE_URL = 'https://api.openweathermap.org';
 
-    /**
-     * Get the coordinates of a city (/geo/1.0/direct).
-     *Returns null when the city is unknown.*/
-
+    /*Get the coordinates of a city*/
     public function coordinates(string $city): ?array
     {
         $places = $this->client()
@@ -39,7 +35,7 @@ class OpenWeatherService
         ];
     }
 
-    /*Get the current weather for coordinates.*/
+    /* Get the current weather for coordinates. */
     public function currentWeather(float $lat, float $lon): array
     {
         return $this->client()
@@ -54,7 +50,7 @@ class OpenWeatherService
     }
 
     /* Get the 5 days / 3 hour forecast for coordinates. */
-     
+
     public function forecast(float $lat, float $lon): array
     {
         return $this->client()

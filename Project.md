@@ -41,15 +41,15 @@ Pour cela, il sera nécessaire de créer un compte.
 L’application doit intégrer les fonctionnalités suivantes
 X - Authentification
 X - Récupération de la météo courante pour une ville
-- Récupération des prévisions météo pour une ville
-- Récupération des coordonnées d’une ville
+X - Récupération des prévisions météo pour une ville
+X - Récupération des coordonnées d’une ville
 - Écran d’affichage de la météo courante / prévision d’une ville
 - Gestion des villes de l’utilisateur
 	- Ajout d’une ville
 	- Retrait d’une ville
 	- Ville favorite
 	- Activation / désactivation de l'envoi des prévisions
-	- Téléchargement d'un fichier `.xslx` contenant les prévisions d'une ville
+	X - Téléchargement d'un fichier `.xslx` contenant les prévisions d'une ville
 	- Affichage des villes utilisateur
 - Commandes
 	- Envoi des prévisions par mail

@@ -3,17 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <title>Weather - {{ $city }}</title>
+
 </head>
 <body>
     <h1>Current Weather</h1>
 
-    <!-- City Search Form -->
+    <!-- City Search Input -->
     <form method="GET" action="{{ route('weather.show') }}">
         <input
             type="text"
             name="city"
             value="{{ $city ?? '' }}"
-            placeholder="Enter a city..."
+            placeholder="Enter a city name..."
             required
         >
         <button type="submit">Search</button>
@@ -52,6 +53,10 @@
     @if(isset($forecast) && ! empty($forecast['list']))
         <h2>Forecast (5 days / 3 hours)</h2>
 
+        <p>
+            <a href="{{ route('weather.export', ['city' => $place['name']]) }}">Download forecast (.csv)</a>
+        </p>
+
         <table border="1" cellpadding="4">
             <thead>
                 <tr>
@@ -64,7 +69,7 @@
             <tbody>
                 @foreach($forecast['list'] as $item)
                     <tr>
-                        <td>{{ \Illuminate\Support\Carbon::createFromTimestamp($item['dt'])->setTimezone('Europe/Paris')->format('D d/m H:i') }}</td>
+                        <td>{{ \Illuminate\Support\Carbon::createFromTimestampUTC($item['dt'] + ($forecast['city']['timezone'] ?? 0))->format('D d/m H:i') }}</td>
                         <td>{{ round($item['main']['temp']) }}°C</td>
                         <td>{{ $item['weather'][0]['description'] ?? '' }}</td>
                         <td>{{ $item['main']['humidity'] }}%</td>
